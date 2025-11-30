@@ -1,7 +1,14 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ]
+  "compilerOptions": {
+    "types": ["jest", "node"],
+    "module": "commonjs",
+    "target": "es2020",          // 💡 Added: Use a modern JavaScript target
+    "esModuleInterop": true,     // 💡 Added: Crucial for working with Node/CommonJS and ES Modules
+    
+    // 👇 FIX for the TS6142 error 
+    "jsx": "react-jsx"           // 💡 Added: Tells TypeScript how to handle JSX syntax
+  },
+  "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.ts", "src/**/*.tsx"], // 💡 Modified: Include source files
+  // 👇 Optional but highly recommended: Exclude build/node_modules
+  "exclude": ["node_modules", "dist", "build"] 
 }

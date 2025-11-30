@@ -2,6 +2,7 @@ import languageCodes from "./utils/languageCodes"
 import httpRequest from "./utils/http-request"
 import "regenerator-runtime/runtime";
 
+
 const { languageInEnglish, alpha2Codes } = languageCodes;
 
  const capitalize = (language: string) => {
